@@ -1,6 +1,7 @@
 command_timeout = 700
 add_newline = false
 format = """\
+    ${env_var.FLOX_PROMPT_ENVIRONMENTS}\
     ${custom.flox}\
     ${custom.flox-services}\
     $directory\
@@ -34,7 +35,7 @@ format = '[$symbol]($style)'
 style = "green"
 repeat = true
 symbol = '❯'
-repeat_offset = 1
+repeat_offset = 2
 
 [character]
 #error_symbol = "❯(red)"
@@ -47,7 +48,7 @@ truncate_to_repo = true
 truncation_symbol = "-/"
 home_symbol = "home"
 [directory.substitutions]
-"-infrastructure" = ""
+"-infrastructure" = " ⚙"
 
 [aws]
 disabled = true
@@ -76,11 +77,18 @@ when = """ test "$PROJECT" != "" """
 style = "red"
 disabled = true
 
+[env_var.FLOX_PROMPT_ENVIRONMENTS]
+symbol = "󱄅 "
+style = "red"
+format = '[$symbol]($style)[$env_value]($style) '
+disabled = true
+
 [custom.flox]
 command = "echo $FLOX_PROMPT_ENVIRONMENTS"
 symbol = "󱄅 "
 when = """ test "$FLOX_PROMPT_ENVIRONMENTS" != "" """
 style = "red"
+disabled = false
 
 [custom.flox-services]
 command = """flox services status --json | jq '.[] | select(.status=="Launching" or .status=="Running") | .name ' -r"""

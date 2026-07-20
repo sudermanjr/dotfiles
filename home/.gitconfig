@@ -13,6 +13,7 @@
 	pushf = push --force-with-lease
 [pull]
 	ff = only
+	rebase = true
 [gpg]
 	program = gpg
 [init]
